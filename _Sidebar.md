@@ -53,3 +53,7 @@
 * DCAT2 Compatible
 
   * [EJPRD Metadata DCAT2](https://github.com/ejp-rd-vp/resource-metadata-schema/wiki/DCAT2)
+
+  * [EJPRD Metadata DCAT2](https://github.com/ejp-rd-vp/resource-metadata-schema/wiki/VP_Model.png)
+
+  * [EJPRD Metadata DCAT2](https://github.com/ejp-rd-vp/resource-metadata-schema/wiki/ShExVisualize.png)
