@@ -1,4 +1,4 @@
-* [Home](https://github.com/EBISPOT/ejprd-metadata-models/wiki)
+* [Home](https://github.com/ejp-rd-vp/resource-metadata-schema/wiki)
 * Modelling Process
   * [Proposed EJPRD-Ontology](https://github.com/EBISPOT/EJP-Ontology/releases/tag/19-11-2019)
   * [List of Ontologies used](https://github.com/ejp-rd-vp/resource-metadata-schema/wiki/EJPRD_Ontologies_and_Imports)
