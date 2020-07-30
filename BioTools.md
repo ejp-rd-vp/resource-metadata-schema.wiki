@@ -1,0 +1,873 @@
+### BioTools Metadata 
+
+
+```json
+
+{
+	"$schema":"http://json-schema.org/draft-04/schema#",
+	"description":"Description of one or more biotools - application software with well-defined data processing functions (inputs, outputs and operations).  This includes simple tools with one or a few closely related functions, and complex, multimodal tools with many functions.  Tools may be available available for immediate use as online services, or in a form which which you can download, install, configure and run yourself.",
+	"type":"array",
+	"definitions":{
+		"tool":{
+			"description":"Attributes of a biotool.",
+			"type":"object",
+			"properties":{
+				"name":{
+					"title":"Tool name",
+					"description":"Canonical software name assigned by the software developer or service provider.",
+					"type":"string",
+					"minLength":1,
+					"maxLength":100,
+					"pattern":"^([ \\(-\\)\\+-\\.0-;A-Z_a-z  ᠎ -   　]*)$",
+					"examples":[
+						"needle"
+					]
+				},
+				"description":{
+					"title":"Tool description",
+					"description":"Textual description of the software.\nThis can be a few sentences copy-pasted from the software homepage.",
+					"type":"string",
+					"minLength":10,
+					"maxLength":1000
+				},
+				"homepage":{
+					"title":"Tool homepage URL",
+					"description":"Homepage of the software, or some URL that best serves this purpose."
+				},
+				"biotoolsID":{
+					"title":"biotoolID",
+					"description":"Unique ID (case insensitive) of the tool that is assigned upon registration of the software in bio.tools, normally identical to tool name."
+				},
+				"biotoolsCURIE":{
+					"title":"bio.tools CURIE",
+					"description":"bio.tools CURIE (compact URI) based on the bio.tools tool ID.",
+					"type":"string",
+					"pattern":"^(biotools\\:[\\--\\.0-9A-Z_a-z]*)$"
+				},
+				"version":{
+					"type":"array",
+					"items":{
+						"title":"Tool version information",
+						"description":"Version information (typically a version number) of the software applicable to this bio.tools entry."
+					}
+				},
+				"otherID":{
+					"type":"array",
+					"items":{
+						"title":"Tool unique identifiers",
+						"description":"A unique identifier of the software, typically assigned by an ID-assignment authority other than bio.tools.",
+						"type":"object",
+						"properties":{
+							"type":{
+								"title":"Type of tool identifier",
+								"description":"Type of tool identifier.",
+								"type":"string",
+								"enum":[
+									"doi",
+									"rrid",
+									"cpe",
+									"biotoolsCURIE"
+								]
+							},
+							"value":{
+								"title":"Value of tool identifier",
+								"description":"Value of tool identifier.",
+								"type":"string",
+								"anyOf":[
+									{
+										"pattern":"^(10\\.[0-9]{4,9}/[\\(-\\)\\--<>A-\\[\\]_a-z]+)$"
+									},
+									{
+										"pattern":"^((r|r|i|d|RRID)\\:[\\w\\D]+)$"
+									},
+									{
+										"pattern":"^((c|p|e|CPE)\\:[\\w\\D]+)$"
+									},
+									{
+										"pattern":"^((B|I|O|T|O|O|L|S|biotools)\\:[\\--\\.0-9A-Z_a-z]*)$"
+									}
+								]
+							},
+							"version":{
+								"title":"Tool version information (other IDs)",
+								"description":"Version information (typically a version number) of the software applicable to this identifier.",
+								"type":"string",
+								"minLength":1,
+								"maxLength":100,
+								"pattern":"^([ \\(-\\)\\+-\\.0-;A-Z_a-z  ᠎ -   　]*)$"
+							}
+						},
+						"required":[
+							"value"
+						],
+						"additionalProperties":false
+					}
+				},
+				"toolType":{
+					"type":"array",
+					"items":{
+						"title":"Tool type",
+						"description":"A type of application software: a discrete software entity can have more than one type.",
+						"type":"string",
+						"enum":[
+							"Bioinformatics portal",
+							"Command-line tool",
+							"Database portal",
+							"Desktop application",
+							"Library",
+							"Ontology",
+							"Plug-in",
+							"Script",
+							"SPARQL endpoint",
+							"Suite",
+							"Web application",
+							"Web API",
+							"Web service",
+							"Workbench",
+							"Workflow"
+						]
+					}
+				},
+				"topic":{
+					"type":"array",
+					"items":{
+						"title":"",
+						"description":"General scientific domain the software serves or other general category (EDAM Topic).",
+						"type":"object",
+						"properties":{
+							"term":{
+								"title":"",
+								"description":"",
+								"type":"string"
+							},
+							"uri":{
+								"title":"",
+								"description":"URL of an EDAM Topic concept.",
+								"type":"string"
+							}
+						}
+					}
+				},
+				"operatingSystem":{
+					"type":"array",
+					"items":{
+						"title":"Operating system",
+						"description":"The operating system supported by a downloadable software.",
+						"type":"string",
+						"enum":[
+							"Linux",
+							"Windows",
+							"Mac"
+						]
+					}
+				},
+				"language":{
+					"type":"array",
+					"items":{
+						"title":"Programming language",
+						"description":"Name of programming language, e.g. used for the software source code or compatible with an API.",
+						"type":"string",
+						"enum":[
+							"ActionScript",
+							"Ada",
+							"AppleScript",
+							"Assembly language",
+							"AWK",
+							"Bash",
+							"C",
+							"C#",
+							"C++",
+							"COBOL",
+							"ColdFusion",
+							"CWL",
+							"D",
+							"Delphi",
+							"Dylan",
+							"Eiffel",
+							"Elm",
+							"Forth",
+							"Fortran",
+							"Groovy",
+							"Haskell",
+							"Icarus",
+							"Java",
+							"JavaScript",
+							"Julia",
+							"JSP",
+							"LabVIEW",
+							"Lisp",
+							"Lua",
+							"Maple",
+							"Mathematica",
+							"MATLAB",
+							"MLXTRAN",
+							"NMTRAN",
+							"OCaml",
+							"Pascal",
+							"Perl",
+							"PHP",
+							"Prolog",
+							"PyMOL",
+							"Python",
+							"R",
+							"Racket",
+							"REXX",
+							"Ruby",
+							"SAS",
+							"Scala",
+							"Scheme",
+							"Shell",
+							"Smalltalk",
+							"SQL",
+							"Turing",
+							"Verilog",
+							"VHDL",
+							"Visual Basic",
+							"XAML",
+							"Other"
+						]
+					}
+				},
+				"license":{
+					"title":"Software or data usage license",
+					"description":"Software or data usage license.",
+					"type":"string",
+					"enum":[
+						"0BSD",
+						"AAL",
+						"ADSL",
+						"AFL-1.1",
+						"AFL-1.2",
+						"AFL-2.0",
+						"AFL-2.1",
+						"AFL-3.0",
+						"AGPL-1.0",
+						"AGPL-3.0",
+						"AMDPLPA",
+						"AML",
+						"AMPAS",
+						"ANTLR-PD",
+						"APAFML",
+						"APL-1.0",
+						"APSL-1.0",
+						"APSL-1.1",
+						"APSL-1.2",
+						"APSL-2.0",
+						"Abstyles",
+						"Adobe-2006",
+						"Adobe-Glyph",
+						"Afmparse",
+						"Aladdin",
+						"Apache-1.0",
+						"Apache-1.1",
+						"Apache-2.0",
+						"Artistic-1.0",
+						"Artistic-1.0-Perl",
+						"Artistic-1.0-cl8",
+						"Artistic-2.0",
+						"BSD-2-Clause",
+						"BSD-2-Clause-FreeBSD",
+						"BSD-2-Clause-NetBSD",
+						"BSD-3-Clause",
+						"BSD-3-Clause-Attribution",
+						"BSD-3-Clause-Clear",
+						"BSD-3-Clause-LBNL",
+						"BSD-3-Clause-No-Nuclear-License",
+						"BSD-3-Clause-No-Nuclear-License-2014",
+						"BSD-3-Clause-No-Nuclear-Warranty",
+						"BSD-4-Clause",
+						"BSD-4-Clause-UC",
+						"BSD-Protection",
+						"BSD-Source-Code",
+						"BSL-1.0",
+						"Bahyph",
+						"Barr",
+						"Beerware",
+						"BitTorrent-1.0",
+						"BitTorrent-1.1",
+						"Borceux",
+						"CATOSL-1.1",
+						"CC-BY-1.0",
+						"CC-BY-2.0",
+						"CC-BY-2.5",
+						"CC-BY-3.0",
+						"CC-BY-4.0",
+						"CC-BY-NC-1.0",
+						"CC-BY-NC-2.0",
+						"CC-BY-NC-2.5",
+						"CC-BY-NC-3.0",
+						"CC-BY-NC-4.0",
+						"CC-BY-NC-ND-1.0",
+						"CC-BY-NC-ND-2.0",
+						"CC-BY-NC-ND-2.5",
+						"CC-BY-NC-ND-3.0",
+						"CC-BY-NC-ND-4.0",
+						"CC-BY-NC-SA-1.0",
+						"CC-BY-NC-SA-2.0",
+						"CC-BY-NC-SA-2.5",
+						"CC-BY-NC-SA-3.0",
+						"CC-BY-NC-SA-4.0",
+						"CC-BY-ND-1.0",
+						"CC-BY-ND-2.0",
+						"CC-BY-ND-2.5",
+						"CC-BY-ND-3.0",
+						"CC-BY-ND-4.0",
+						"CC-BY-SA-1.0",
+						"CC-BY-SA-2.0",
+						"CC-BY-SA-2.5",
+						"CC-BY-SA-3.0",
+						"CC-BY-SA-4.0",
+						"CC0-1.0",
+						"CDDL-1.0",
+						"CDDL-1.1",
+						"CECILL-1.0",
+						"CECILL-1.1",
+						"CECILL-2.0",
+						"CECILL-2.1",
+						"CECILL-B",
+						"CECILL-C",
+						"CNRI-Jython",
+						"CNRI-Python",
+						"CNRI-Python-GPL-Compatible",
+						"CPAL-1.0",
+						"CPL-1.0",
+						"CPOL-1.02",
+						"CUA-OPL-1.0",
+						"Caldera",
+						"ClArtistic",
+						"Condor-1.1",
+						"Crossword",
+						"CrystalStacker",
+						"Cube",
+						"D-FSL-1.0",
+						"DOC",
+						"DSDP",
+						"Dotseqn",
+						"ECL-1.0",
+						"ECL-2.0",
+						"EFL-1.0",
+						"EFL-2.0",
+						"EPL-1.0",
+						"EUDatagrid",
+						"EUPL-1.0",
+						"EUPL-1.1",
+						"Entessa",
+						"ErlPL-1.1",
+						"Eurosym",
+						"FSFAP",
+						"FSFUL",
+						"FSFULLR",
+						"FTL",
+						"Fair",
+						"Frameworx-1.0",
+						"FreeImage",
+						"GFDL-1.1",
+						"GFDL-1.2",
+						"GFDL-1.3",
+						"GL2PS",
+						"GPL-1.0",
+						"GPL-2.0",
+						"GPL-3.0",
+						"Giftware",
+						"Glide",
+						"Glulxe",
+						"HPND",
+						"HaskellReport",
+						"IBM-pibs",
+						"ICU",
+						"IJG",
+						"IPA",
+						"IPL-1.0",
+						"ISC",
+						"ImageMagick",
+						"Imlib2",
+						"Info-ZIP",
+						"Intel",
+						"Intel-ACPI",
+						"Interbase-1.0",
+						"JSON",
+						"JasPer-2.0",
+						"LAL-1.2",
+						"LAL-1.3",
+						"LGPL-2.0",
+						"LGPL-2.1",
+						"LGPL-3.0",
+						"LGPLLR",
+						"LPL-1.0",
+						"LPL-1.02",
+						"LPPL-1.0",
+						"LPPL-1.1",
+						"LPPL-1.2",
+						"LPPL-1.3a",
+						"LPPL-1.3c",
+						"Latex2e",
+						"Leptonica",
+						"LiLiQ-P-1.1",
+						"LiLiQ-R-1.1",
+						"LiLiQ-Rplus-1.1",
+						"Libpng",
+						"MIT",
+						"MIT-CMU",
+						"MIT-advertising",
+						"MIT-enna",
+						"MIT-feh",
+						"MITNFA",
+						"MPL-1.0",
+						"MPL-1.1",
+						"MPL-2.0",
+						"MPL-2.0-no-copyleft-exception",
+						"MS-PL",
+						"MS-RL",
+						"MTLL",
+						"MakeIndex",
+						"MirOS",
+						"Motosoto",
+						"Multics",
+						"Mup",
+						"NASA-1.3",
+						"NBPL-1.0",
+						"NCSA",
+						"NGPL",
+						"NLOD-1.0",
+						"NLPL",
+						"NOSL",
+						"NPL-1.0",
+						"NPL-1.1",
+						"NPOSL-3.0",
+						"NRL",
+						"NTP",
+						"Naumen",
+						"NetCDF",
+						"Newsletr",
+						"Nokia",
+						"Noweb",
+						"Nunit",
+						"OCCT-PL",
+						"OCLC-2.0",
+						"ODbL-1.0",
+						"OFL-1.0",
+						"OFL-1.1",
+						"OGTSL",
+						"OLDAP-1.1",
+						"OLDAP-1.2",
+						"OLDAP-1.3",
+						"OLDAP-1.4",
+						"OLDAP-2.0",
+						"OLDAP-2.0.1",
+						"OLDAP-2.1",
+						"OLDAP-2.2",
+						"OLDAP-2.2.1",
+						"OLDAP-2.2.2",
+						"OLDAP-2.3",
+						"OLDAP-2.4",
+						"OLDAP-2.5",
+						"OLDAP-2.6",
+						"OLDAP-2.7",
+						"OLDAP-2.8",
+						"OML",
+						"OPL-1.0",
+						"OSET-PL-2.1",
+						"OSL-1.0",
+						"OSL-1.1",
+						"OSL-2.0",
+						"OSL-2.1",
+						"OSL-3.0",
+						"OpenSSL",
+						"PDDL-1.0",
+						"PHP-3.0",
+						"PHP-3.01",
+						"Plexus",
+						"PostgreSQL",
+						"Python-2.0",
+						"QPL-1.0",
+						"Qhull",
+						"RHeCos-1.1",
+						"RPL-1.1",
+						"RPL-1.5",
+						"RPSL-1.0",
+						"RSA-MD",
+						"RSCPL",
+						"Rdisc",
+						"Ruby",
+						"SAX-PD",
+						"SCEA",
+						"SGI-B-1.0",
+						"SGI-B-1.1",
+						"SGI-B-2.0",
+						"SISSL",
+						"SISSL-1.2",
+						"SMLNJ",
+						"SMPPL",
+						"SNIA",
+						"SPL-1.0",
+						"SWL",
+						"Saxpath",
+						"Sendmail",
+						"SimPL-2.0",
+						"Sleepycat",
+						"Spencer-86",
+						"Spencer-94",
+						"Spencer-99",
+						"SugarCRM-1.1.3",
+						"TCL",
+						"TMate",
+						"TORQUE-1.1",
+						"TOSL",
+						"UPL-1.0",
+						"Unicode-TOU",
+						"Unlicense",
+						"VOSTROM",
+						"VSL-1.0",
+						"Vim",
+						"W3C",
+						"W3C-19980720",
+						"WTFPL",
+						"Watcom-1.0",
+						"Wsuipa",
+						"X11",
+						"XFree86-1.1",
+						"XSkat",
+						"Xerox",
+						"Xnet",
+						"YPL-1.0",
+						"YPL-1.1",
+						"ZPL-1.1",
+						"ZPL-2.0",
+						"ZPL-2.1",
+						"Zed",
+						"Zend-2.0",
+						"Zimbra-1.3",
+						"Zimbra-1.4",
+						"Zlib",
+						"bzip2-1.0.5",
+						"bzip2-1.0.6",
+						"curl",
+						"diffmark",
+						"dvipdfm",
+						"eGenix",
+						"gSOAP-1.3b",
+						"gnuplot",
+						"iMatix",
+						"libtiff",
+						"mpich2",
+						"psfrag",
+						"psutils",
+						"xinetd",
+						"xpp",
+						"zlib-acknowledgement",
+						"Proprietary",
+						"Other",
+						"Not licensed",
+						"Freeware"
+					]
+				},
+				"maturity":{
+					"title":"Sofware product maturity",
+					"description":"Development stage of the software product.",
+					"type":"string",
+					"enum":[
+						"Emerging",
+						"Mature",
+						"Legacy"
+					]
+				},
+				"accessibility":{
+					"title":"Accessibility",
+					"description":"Whether an online service is freely available for use.",
+					"type":"string",
+					"enum":[
+						"Open access",
+						"Restricted access"
+					]
+				}
+			},
+			"function":{
+				"type":"array",
+				"items":{
+					"title":"Tool functions",
+					"description":"Details of a function (i.e. mode of operation) the software provides, expressed in concepts from the EDAM ontology.",
+					"type":"object",
+					"properties":{
+						"operation":{
+							"type":"array",
+							"minItems":1,
+							"items":{
+								"title":"EDAM Operations",
+								"description":"The basic operation(s) performed by this software function (EDAM Operation).",
+								"type":"object",
+								"properties":{
+									"term":{
+										"title":"EDAM Operation term",
+										"description":"An EDAM Operation term (preferred label or synonym).",
+										"type":"string",
+										"$comment":"The term must be either the preferred label of the concept or a synonym of this term, as defined in EDAM.",
+										"examples":[
+											"Multiple sequence alignment"
+										]
+									},
+									"uri":{
+										"title":"EDAM Operation URI",
+										"description":"URL of an EDAM Operation concept. (NOTE: The URL must be in the EDAM Operation namespace, i.e. http://edamontology.org/operation.)",
+										"type":"string",
+										"pattern":"^(http\\://edamontology\\.org/operation_[0-9]{4,4})$",
+										"examples":[
+											"http://edamontology.org/operation_0492"
+										]
+									}
+								},
+								"additionalProperties":false,
+								"$comment":"An EDAM Operation concept URL and / or term are specified, e.g. 'Multiple sequence alignment', http://edamontology.org/operation_0492."
+							}
+						},
+						"input":{
+							"type":"array",
+							"items":{
+								"title":"Tool input",
+								"description":"Details of primary input data.",
+								"type":"object",
+								"properties":{
+									"data":{
+										"$ref":"#/definitions/EDAMdata",
+										"title":"Input data (EDAM Data)",
+										"description":"Type of primary input data, if any (EDAM data).",
+										"$comment":"An EDAM Data concept URL and / or term are specified, e.g. 'Protein sequences', http://edamontology.org/data_2976."
+									},
+									"format":{
+										"title":"EDAM Format concept(s)",
+										"description":"EDAM Format concept(s).",
+										"type":"array",
+										"items":{
+											"$ref":"#/definitions/EDAMformat",
+											"title":"Input format(s) (EDAM Format)",
+											"description":"Allowed format(s) of the input data (EDAM Format). "
+										}
+									}
+								},
+								"required":[
+									"data"
+								],
+								"additionalProperties":false
+							}
+						},
+						"output":{
+							"type":"array",
+							"items":{
+								"title":"Tool output",
+								"description":"Details of primary output data.",
+								"type":"object",
+								"properties":{
+									"data":{
+										"$ref":"#/definitions/EDAMdata",
+										"title":"Output data (EDAM Data)",
+										"description":"Type of primary output data, if any (EDAM Data).",
+										"$comment":"An EDAM Data concept URL and (optionally) term are specified, e.g. 'Sequence alignment', http://edamontology.org/data_0863."
+									},
+									"format":{
+										"title":"EDAM Format concept(s)",
+										"description":"EDAM Foramt concept(s)",
+										"type":"array",
+										"items":{
+											"$ref":"#/definitions/EDAMformat",
+											"title":"Output format(s) (EDAM Format)",
+											"description":"Allowed format(s) of the output data (EDAM Format)."
+										}
+									}
+								},
+								"required":[
+									"data"
+								],
+								"additionalProperties":false
+							}
+						},
+						"note":{
+							"title":"Function note",
+							"description":"Concise comment about this function, if not apparent from the software description and EDAM annotations.",
+							"type":"string",
+							"minLength":10,
+							"maxLength":1000,
+							"examples":[
+								"Concise comment about this function, if not apparent from the software description and EDAM annotations."
+							]
+						},
+						"link":{
+							"type":"array",
+							"items":{
+								"title":"Miscellaneous link",
+								"description":"A miscellaneous link for the software e.g. repository, issue tracker or mailing list.",
+								"type":"object",
+								"properties":{
+									"url":{
+										"$ref":"#/definitions/urlftpType",
+										"title":"Link URL",
+										"description":"A link of some relevance to the software (URL)."
+									},
+									"type":{
+										"type":"array",
+										"minItems":1,
+										"items":{
+											"title":"Type of link",
+											"description":"The type of data, information or system that is obtained when the link is resolved.",
+											"type":"string",
+											"enum":[
+												"Discussion forum",
+												"Galaxy service",
+												"Helpdesk",
+												"Issue tracker",
+												"Mailing list",
+												"Mirror",
+												"Software catalogue",
+												"Repository",
+												"Service",
+												"Social media",
+												"Technical monitoring",
+												"Other"
+											]
+										}
+									}
+								},
+								"download":{
+									"type":"array",
+									"items":{
+										"title":"Tool downloads",
+										"description":"A link to a download for the software, e.g. source code, virtual machine image or container.",
+										"type":"object",
+										"properties":{
+											"url":{
+												"$ref":"#/definitions/urlftpType",
+												"title":"Download URL",
+												"description":"Link to download (or repository providing a download) for the software."
+											},
+											"type":{
+												"title":"Download type",
+												"description":"Type of download that is linked to.",
+												"type":"string",
+												"enum":[
+													"API specification",
+													"Biological data",
+													"Binaries",
+													"Command-line specification",
+													"Container file",
+													"Icon",
+													"Software package",
+													"Screenshot",
+													"Source code",
+													"Test data",
+													"Test script",
+													"Tool wrapper (CWL)",
+													"Tool wrapper (Galaxy)",
+													"Tool wrapper (Taverna)",
+													"Tool wrapper (Other)",
+													"VM image",
+													"Downloads page",
+													"Other"
+												]
+											},
+											"note":{
+												"$ref":"#/definitions/textType",
+												"title":"Downlad comment",
+												"description":"Comment about the download."
+											},
+											"version":{
+												"$ref":"#/definitions/versionType",
+												"title":"Tool version information (download)",
+												"description":"Version information (typically a version number) of the software applicable to this download."
+											}
+										},
+										"required":[
+											"url",
+											"type"
+										],
+										"additionalProperties":false
+									}
+								},
+								"documentation":{
+									"type":"array",
+									"items":{
+										"title":"Tool documentation",
+										"description":"A link to documentation about the software e.g. user manual, API documentation or training material.",
+										"type":"object",
+										"properties":{
+											"url":{
+												"$ref":"#/definitions/urlftpType",
+												"title":"Documentation URL",
+												"description":"Link to documentation on the web for the tool."
+											},
+											"type":{
+												"type":"array",
+												"minItems":1,
+												"items":{
+													"title":"Documentation type",
+													"description":"Type of documentation that is linked to.",
+													"type":"string",
+													"enum":[
+														"API documentation",
+														"Citation instructions",
+														"Code of conduct",
+														"Command-line options",
+														"Contributions policy",
+														"FAQ",
+														"General",
+														"Governance",
+														"Installation instructions",
+														"Quick start guide",
+														"Release notes",
+														"Terms of use",
+														"Training material",
+														"User manual",
+														"Other"
+													]
+												}
+											}
+										},
+										"required":[
+											"url",
+											"type"
+										],
+										"additionalProperties":false
+									}
+								},
+								"biotoolsID":{
+									"$ref":"#/definitions/biotoolsIdType",
+									"title":"biotoolsID",
+									"description":"bio.tools ID of an existing bio.tools entry to which this software is related."
+								}
+							},
+							"required":[
+								"type",
+								"biotoolsID"
+							],
+							"additionalProperties":false
+						}
+					},
+					"version":{
+						"$ref":"#/definitions/versionType",
+						"description":"Version information (typically a version number) of the software applicable to this publication."
+					}
+				},
+				"additionalProperties":false
+			}
+		},
+		"urlftpType":{
+			"title":"Tool homepage URL",
+			"description":"Homepage of the software, or some URL that best serves this purpose.",
+			"type":"string",
+			"examples":[
+				"https://someurl.org"
+			]
+		},
+		"versionType":{
+			"title":"Tool version information",
+			"description":"Tool version label or version range.",
+			"type":"string",
+			"minLength":1,
+			"maxLength":100,
+			"pattern":"^([ \\(-\\)\\+-\\.0-;A-Z_a-z  ᠎ -   　]*)$",
+			"$comment":"The name has a 100 character limit and may only contain space, uppercase and lowercase English letters, decimal digits, plus symbol, period, comma, dash, colon, semicolon and parentheses.",
+			"examples":[
+				"2.0 - 2.7"
+			]
+		}
+	}
+}
+
+```
