@@ -1,4 +1,5 @@
 * [Home](https://github.com/ejp-rd-vp/resource-metadata-schema/wiki)
+
 * Modelling Process
   * [Proposed EJPRD-Ontology](https://github.com/EBISPOT/EJP-Ontology/releases/tag/19-11-2019)
   * [List of Ontologies used](https://github.com/ejp-rd-vp/resource-metadata-schema/wiki/EJPRD_Ontologies_and_Imports)
@@ -57,6 +58,6 @@
 
   * [EJPRD Metadata DCAT2](https://github.com/ejp-rd-vp/resource-metadata-schema/wiki/DCAT2)
 
-  * [EJPRD Metadata DCAT2](https://github.com/ejp-rd-vp/resource-metadata-schema/wiki/DCAT2_Compliant/VP_Model.p)
+  * [EJPRD Metadata DCAT2](https://github.com/ejp-rd-vp/resource-metadata-schema/wiki/VP_Model.p)
 
   * [EJPRD Metadata DCAT2](https://github.com/ejp-rd-vp/resource-metadata-schema/wiki/DCAT2_Compliant/ShExVisualize.png)
