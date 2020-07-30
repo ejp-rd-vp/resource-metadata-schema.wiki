@@ -4,7 +4,7 @@
   * [List of Ontologies used](https://github.com/EBISPOT/ejprd-metadata-models/wiki/EJPRD_Ontologies_and_Imports)
 * Metadata Modules
 
-  * [BioTools](https://github.com/EBISPOT/ejprd-metadata-models/wiki/BioTools)
+  * [BioTools](https://github.com/ejp-rd-vp/resource-metadata-schema/wiki/BioTools)
 
   * [Catalog of Registries](https://github.com/EBISPOT/ejprd-metadata-models/wiki/CatalogOfRegistries)
 
